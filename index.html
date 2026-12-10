@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo - Prototipo UX/UI</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge" aria-hidden="true">CE</span>
+      <div>
+        <h1>Conecta Empleo</h1>
+        <small>Plataforma Inteligente de Empleabilidad e Inclusión</small>
+      </div>
+    </div>
+    <nav aria-label="Navegación entre segmentos objetivo" class="segment-nav">
+      <button class="nav-btn active" data-target="view-seg1" aria-pressed="true">1. Estudiantes y Egresados</button>
+      <button class="nav-btn" data-target="view-seg2" aria-pressed="false">2. Profesionales</button>
+      <button class="nav-btn" data-target="view-seg3" aria-pressed="false">3. Reconversión e Inclusión</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PANTALLA 1: ESTUDIANTES Y RECIÉN EGRESADOS (MOLDE A) -->
+    <section id="view-seg1" class="segment-view active" aria-labelledby="title-seg1">
+      <div class="view-header">
+        <div>
+          <h2 id="title-seg1">Oportunidades para Estudiantes y Recién Egresados</h2>
+          <p class="subtitle">Postulaciones rápidas con requisitos claros y ruta de aprendizaje guiada.</p>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filtrar ofertas">
+          <button class="pill-btn active" data-filter="todas" aria-pressed="true">Todas</button>
+          <button class="pill-btn" data-filter="0exp" aria-pressed="false">Prácticas 0 exp.</button>
+          <button class="pill-btn" data-filter="remoto" aria-pressed="false">100% Remoto</button>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <div class="jobs-column" id="jobs-list">
+          <article class="card job-card" data-tags="todas 0exp remoto">
+            <div class="card-badges">
+              <span class="badge badge-urgent">⏳ Cierra en 2 días</span>
+              <span class="badge badge-success">✅ Cumples requisitos</span>
+            </div>
+            <h3>Practicante Preprofesional UX / Soporte Digital</h3>
+            <p class="job-meta">🏢 TechAndes Perú • 💻 100% Remoto • 🎓 0 experiencia requerida</p>
+            <p class="job-desc">Ayudarás a revisar pantallas web, anotar problemas que tengan los usuarios al navegar y responder consultas sencillas por chat.</p>
+            <div class="card-actions">
+              <button class="btn-accent action-btn" data-action="postular-ux">Postular en 1 clic</button>
+              <button class="btn-outline action-btn" data-action="recordar-ux">🔔 Recordar fecha</button>
+            </div>
+          </article>
+
+          <article class="card job-card" data-tags="todas 0exp">
+            <div class="card-badges">
+              <span class="badge badge-warning">⚠️ Requiere: SQL Básico</span>
+            </div>
+            <h3>Asistente de Datos Junior</h3>
+            <p class="job-meta">🏢 Finanzas del Sur • 📍 Híbrido (Lima) • 📊 Área de Analítica</p>
+            <p class="job-desc">Apoyarás en la ordenación de tablas de ventas semanales y creación de reportes visuales básicos para el equipo comercial.</p>
+            <div class="card-actions">
+              <button class="btn-locked" id="btn-sql-job" disabled aria-disabled="true">🔒 Completar SQL antes de postular</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="card ai-panel" aria-labelledby="ai-title-1">
+          <span class="ai-pill">✨ Copiloto IA de Ruta (Simulación IA)</span>
+          <h3 id="ai-title-1">Plan de Nivelación Rápida</h3>
+          <p class="ai-desc">Marca los módulos que completes para desbloquear vacantes compatibles:</p>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="route-check" data-skill="sql" />
+              <span>Fundamentos SQL 4h</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="route-check" data-skill="excel" />
+              <span>Excel para Análisis 3h</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="route-check" data-skill="ingles" />
+              <span>Inglés Técnico Básico</span>
+            </label>
+          </div>
+          <div class="ai-counter-box" aria-live="polite">
+            <strong>Progreso del plan activo:</strong>
+            <p id="route-counter">0 de 3 módulos completados (0%)</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: PROFESIONALES CON EXPERIENCIA (MOLDE B) -->
+    <section id="view-seg2" class="segment-view" aria-labelledby="title-seg2" hidden>
+      <div class="view-header">
+        <div>
+          <h2 id="title-seg2">Comparador Estratégico para Profesionales</h2>
+          <p class="subtitle">Control de visibilidad y evaluación transparente de ofertas senior.</p>
+        </div>
+        <div class="privacy-control">
+          <label for="privacy-select"><strong>Visibilidad del perfil:</strong></label>
+          <select id="privacy-select" aria-label="Selector de privacidad">
+            <option value="postule">Solo empresas donde postulé</option>
+            <option value="verificadas">Empresas verificadas</option>
+            <option value="privado">Modo privado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card stepper-card" aria-label="Progreso de postulación actual">
+        <div class="stepper">
+          <div class="step completed">1. CV Recibido</div>
+          <div class="step active">2. Filtro Técnico</div>
+          <div class="step">3. Entrevista Líder</div>
+          <div class="step">4. Decisión Final</div>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <div class="card">
+          <h3>Comparativa Directa de Ofertas</h3>
+          <div class="table-responsive">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Criterio</th>
+                  <th>
+                    <label class="radio-header">
+                      <input type="radio" name="selected-offer" value="Oferta A: Lead UX (Banca)" checked />
+                      Oferta A: Lead UX (Banca)
+                    </label>
+                  </th>
+                  <th>
+                    <label class="radio-header">
+                      <input type="radio" name="selected-offer" value="Oferta B: Product Owner (Retail)" />
+                      Oferta B: Product Owner (Retail)
+                    </label>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Remuneración</strong></td>
+                  <td>S/ 9,500 + Bono anual</td>
+                  <td>S/ 7,800 + Utilidades</td>
+                </tr>
+                <tr>
+                  <td><strong>Modalidad</strong></td>
+                  <td>Híbrido (3 días oficina)</td>
+                  <td>100% Remoto</td>
+                </tr>
+                <tr>
+                  <td><strong>Crecimiento</strong></td>
+                  <td>Liderazgo de 6 diseñadores</td>
+                  <td>Autonomía de producto regional</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Afinidad IA</strong></td>
+                  <td><span class="affinity-badge" id="affinity-a">84%</span></td>
+                  <td><span class="affinity-badge" id="affinity-b">81%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-actions" style="margin-top: 1.25rem;">
+            <button class="btn-accent" id="btn-apply-offer">Postular a seleccionada</button>
+          </div>
+        </div>
+
+        <aside class="card ai-panel" aria-labelledby="ai-title-2">
+          <span class="ai-pill">🧠 IA Explicable - Calibrar Recomendaciones (Simulación IA)</span>
+          <h3 id="ai-title-2">Ajusta tus Prioridades</h3>
+          <div class="slider-group">
+            <label for="slider-salary">Prioridad Salario: <strong id="val-salary">70%</strong></label>
+            <input type="range" id="slider-salary" min="0" max="100" value="70" />
+          </div>
+          <div class="slider-group">
+            <label for="slider-remote">Prioridad Trabajo Remoto: <strong id="val-remote">40%</strong></label>
+            <input type="range" id="slider-remote" min="0" max="100" value="40" />
+          </div>
+          <div class="ai-explanation" id="ai-explanation-box" aria-live="polite">
+            <strong>¿Por qué recomendamos Oferta A (84%)?</strong>
+            <p>Tu alta prioridad en salario (70%) favorece la compensación superior de Banca frente a la modalidad remota de Retail.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RECONVERSIÓN LABORAL E INCLUSIÓN (MOLDE C) -->
+    <section id="view-seg3" class="segment-view" aria-labelledby="title-seg3" hidden>
+      <div class="view-header">
+        <div>
+          <h2 id="title-seg3">Reconversión Laboral e Inclusión</h2>
+          <p class="subtitle">Traducimos tu experiencia cotidiana en oportunidades reales sin tecnicismos.</p>
+        </div>
+        <div class="a11y-controls" role="group" aria-label="Herramientas de accesibilidad">
+          <button class="btn-outline" id="btn-toggle-text" aria-pressed="false">A+ Aumentar Texto</button>
+          <button class="btn-outline" id="btn-toggle-contrast" aria-pressed="false">◑ Alto Contraste</button>
+        </div>
+      </div>
+
+      <div class="grid-2-1">
+        <div>
+          <div class="card">
+            <h3>Paso 1: Cuéntanos qué has hecho antes</h3>
+            <label for="exp-input" class="field-label">Describe tu experiencia previa con tus propias palabras:</label>
+            <textarea id="exp-input" rows="3" placeholder="Ej. Trabajé 4 años atendiendo en tienda, ordenando mercadería y resolviendo reclamos de clientes..."></textarea>
+            <div class="card-actions">
+              <button class="btn-accent" id="btn-detect-skills">Identificar Habilidades</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Paso 2: Tus habilidades detectadas (puedes quitar las que no desees)</h3>
+            <div class="chips-container" id="skills-chips" aria-live="polite">
+              <span class="chip">Atención al cliente <button type="button" aria-label="Eliminar Atención al cliente" class="remove-chip">×</button></span>
+              <span class="chip">Resolución de conflictos <button type="button" aria-label="Eliminar Resolución de conflictos" class="remove-chip">×</button></span>
+              <span class="chip">Control de inventarios <button type="button" aria-label="Eliminar Control de inventarios" class="remove-chip">×</button></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-success">🌟 Puesto Compatible Encontrado</span>
+            <h3>Paso 3: Especialista de Soporte al Cliente - Customer Success</h3>
+            <div class="glossary-box">
+              <strong>📖 Glosario sencillo:</strong>
+              <p><em>"Customer Success"</em> significa acompañar y ayudar a las personas que usan un servicio para que estén contentas y resuelvan sus dudas fácilmente.</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn-accent" id="btn-apply-inclusive">Postular con perfil autocompletado</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card ai-panel" aria-labelledby="ai-title-3">
+          <span class="ai-pill">🤝 Asistente Inclusivo (Simulación IA)</span>
+          <h3 id="ai-title-3">Guía Paso a Paso</h3>
+          <ol class="simple-rules">
+            <li><strong>1. Escribe sin miedo:</strong> No necesitas palabras difíciles; tu experiencia en tiendas, talleres o casa vale mucho.</li>
+            <li><strong>2. Revisa tus etiquetas:</strong> Si ves una habilidad que no va contigo, presiona la equis (×) para quitarla.</li>
+            <li><strong>3. Postula en un botón:</strong> Nosotros llenamos el formulario por ti usando tus habilidades elegidas.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js"></script>
+</body>
+</html>
